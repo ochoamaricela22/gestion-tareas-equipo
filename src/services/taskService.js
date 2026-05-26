@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // URL base provisional. Aquí pegaremos el enlace de MockAPI mañana.
-const API_BASE_URL = 'https://664b4be335bb1d85fa652d88.mockapi.io/api/v1'; 
+const API_BASE_URL = 'https://6a0fb78fd2a985707035c22d.mockapi.io';
 
 /**
  * Servicio encargado de gestionar las peticiones HTTP de la aplicación
