@@ -1,16 +1,32 @@
-# React + Vite
+# Workspace - Gestor de Tareas y Productividad
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación Web (SPA) desarrollada en React para la gestión eficiente y el seguimiento de tareas diarias de un equipo de trabajo corporativo, organizada por departamentos y estados de flujo.
 
-Currently, two official plugins are available:
+## 🚀 Stack Tecnológico Utilizado
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Framework:** React.js (inicializado con Vite)
+* **Enrutamiento:** `react-router-dom` (Manejo de rutas públicas y privadas protegidas)
+* **Estado y Efectos:** Hooks nativos de React (`useState`, `useEffect`)
+* **Interacciones y Alertas:** SweetAlert2 (Ventanas emergentes de confirmación y feedback)
+* **Estilos:** Tailwind CSS (Diseño responsive completo y componentes estilizados)
+* **Persistencia:** Simulación de sesión persistente vía `LocalStorage`
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Reglas de Negocio Implementadas
 
-## Expanding the ESLint configuration
+1.  **Módulo de Ingreso Seguro:** Inicio de sesión simulado guardando el "Nombre de Usuario" y el "Departamento" (Desarrollo, Diseño, Marketing). Protección estricta de rutas mediante un componente `ProtectedRoute` que fuerza la redirección al `/login` si no existe una sesión activa.
+2.  **Consumo de API RESTful (CRUD Completo):** Sincronización asíncrona mediante Axios con una entidad "Tarea" que maneja campos de `id`, `titulo`, `descripcion`, `fechaVencimiento` y `estado`.
+3.  **Confirmación de Seguridad:** Flujo obligatorio con SweetAlert2 para verificar que el usuario desea eliminar una tarea antes de disparar la petición `DELETE` al servidor, seguido de una alerta de éxito.
+4.  **Criterios de Excelencia (Factor 2):** Architecture modular segmentada (`components`, `pages`, `services`), filtrado reactivo del lado del cliente por estado y departamento en tiempo real, e indicación visual de carga mediante un Spinner animado de Tailwind CSS.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 💻 Instrucciones para Ejecución Local
+
+Sigue estos pasos para clonar el repositorio y ejecutar el entorno de desarrollo en tu máquina local:
+
+### 1. Clonar el repositorio
+```bash
+git clone [https://github.com/ochoamaricela22/gestion-tareas-equipo.git](https://github.com/ochoamaricela22/gestion-tareas-equipo.git)
+cd gestion-tareas-equipo
