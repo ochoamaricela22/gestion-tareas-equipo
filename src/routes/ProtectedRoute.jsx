@@ -1,15 +1,16 @@
 import { Navigate, Outlet } from 'react-router-dom';
 
 const ProtectedRoute = () => {
-  // Verificamos si existe la sesión en el LocalStorage
-  const session = JSON.parse(localStorage.getItem('user_session'));
 
-  // Si no existe, bloqueamos el paso y redirigimos al login
-  if (!session || !session.username) {
+  // Verificamos si existe sesión
+  const session = localStorage.getItem('user_session');
+
+  // Si no hay sesión → redirigir
+  if (!session) {
     return <Navigate to="/login" replace />;
   }
 
-  // Si existe, dejamos pasar al usuario a las rutas hijas
+  // Si existe sesión → mostrar rutas protegidas
   return <Outlet />;
 };
 
